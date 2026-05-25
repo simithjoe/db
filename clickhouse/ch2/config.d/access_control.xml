@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<clickhouse>
+
+    <!-- 启用 SQL 可写的用户 / 角色存储 -->
+    <access_control>
+        <access_storage>local_directory</access_storage>
+    </access_control>
+
+    <!-- 用户来源：users.xml + SQL 创建 -->
+    <user_directories>
+        <!-- 兼容原有 users.xml（只读） -->
+        <users_xml>
+            <path>/etc/clickhouse-server/users.xml</path>
+        </users_xml>
+
+        <!-- SQL CREATE USER / ROLE 写入这里 -->
+        <local_directory>
+            <path>/var/lib/clickhouse/access</path>
+        </local_directory>
+    </user_directories>
+
+</clickhouse>
+
